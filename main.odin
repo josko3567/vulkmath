@@ -1,12 +1,14 @@
 package main
 
 /*
- Vulkmath
+ sdlmath
  DONE:
  - Initalize a window with SDL3
+ - Initalize SDL3 GPU
+ - Config reader
  TODO:
+ - Read CLI
  - Math parser
- - Initalize vulkan
  - Display math
  */
 
@@ -16,6 +18,7 @@ import "core:log"
 import "core:fmt"
 import "core:math"
 import "src/init"
+import "src/config"
 
 // Available render drivers
 @require_results
@@ -59,6 +62,15 @@ sierpinksi :: proc(r: ^sdl.Renderer, t: Triangle, depth: int) {
 main :: proc() {
 	
 	context.logger = log.create_console_logger()
+	
+	if config, conf_err := config.load_config();
+		conf_err != .None
+	{
+		log.error("Unable to read config.")
+		log.error("Error:", conf_err)
+		return
+	}
+	
 		
 	cxt, error := init.init()
 	defer init.uninit(cxt)
